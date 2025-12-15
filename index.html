@@ -1,0 +1,691 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adv. Siraj Mogal | Criminal Lawyer in Bhoom, Maharashtra</title>
+  <meta name="description" content="Adv. Siraj Mogal is an experienced criminal lawyer in Bhoom, Maharashtra with 18+ years of practice in Sessions Court. Book legal consultation today.">
+  <link rel="icon" href="./img/favicon.ico" />
+
+
+  <!-- AOS for subtle scroll animations -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+
+  <style>
+    :root{
+      --bg:#070707;
+      --card-bg:#0f0f0f;
+      --gold:#D4AF37; /* primary gold */
+      --muted:#cfcfcf;
+      --glass: rgba(255,255,255,0.04);
+      --radius:14px;
+      --max-width:1150px;
+      --container-padding:24px;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background:var(--bg);
+      color:var(--muted);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      overflow-x:hidden;
+      line-height:1.5;
+    }
+
+    a{color:inherit; text-decoration:none}
+
+    /* ---------- HEADER ---------- */
+    header{
+      position:fixed; inset:0 0 auto 0; z-index:1100; display:flex; align-items:center; justify-content:space-between;
+      padding:18px clamp(16px,3vw,50px); width:100%;
+      background:transparent; /* removed blur/gradient */
+      /* backdrop-filter removed for full transparency */
+      border-bottom:1px solid rgba(255,255,255,0.02);
+    }
+
+    .brand{display:flex; align-items:center; gap:12px}
+    .brand img{height:68px; width:auto}
+    .brand h1{font-size:16px; margin:0; color:var(--gold); letter-spacing:0.6px}
+
+    nav{display:flex; gap:18px; align-items:center}
+    nav a{color:var(--gold); font-weight:600; font-size:14px}
+
+    /* mobile menu */
+    .menu-toggle{display:none}
+    .hamburger{display:none}
+
+    /* ---------- HERO ---------- */
+    .hero{
+      min-height:88vh; display:flex; align-items:center; justify-content:center; text-align:center; position:relative; padding-top:64px;
+      background-image:url('./img/hero.jpg'); background-size:cover; background-position:center; 
+    }
+    .hero::before{content:""; position:absolute; inset:0; background:linear-gradient(180deg, rgba(0,0,0,0.6), rgba(0,0,0,0.55));}
+    #particles-bg{position:absolute; inset:0; z-index:0}
+    .hero-inner{position:relative; z-index:10; max-width:1000px; padding:48px; box-sizing:border-box}
+
+    .hero h2{font-size:44px; margin:0 0 14px; color:var(--gold); text-transform:uppercase; letter-spacing:1px}
+    .hero p{color:#e9e9e9; font-size:18px; max-width:720px; margin:0 auto 22px}
+    .cta{display:inline-block; background:var(--gold); color:#081010; padding:12px 26px; border-radius:8px; font-weight:700; box-shadow:0 6px 18px rgba(212,175,55,0.12)}
+    .cta:focus{outline:3px solid rgba(212,175,55,0.15)}
+
+    /* ---------- MAIN LAYOUT ---------- */
+    main{padding:48px clamp(18px,3vw,50px); display:flex; justify-content:center}
+    .container{width:100%; max-width:var(--max-width)}
+
+    /* ---------- ABOUT ---------- */
+    .about-card{display:flex; gap:32px; align-items:center; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:42px; border-radius:var(--radius); border:1px solid rgba(212,175,55,0.08); box-shadow:0 10px 30px rgba(0,0,0,0.55)}
+    .about-media{flex:1 1 40%; min-width:260px}
+    .about-media img{width:100%; height:100%; max-height:380px; object-fit:cover; border-radius:12px; border:3px solid rgba(212,175,55,0.12)}
+    .about-text{flex:1 1 60%}
+    .about-text h2{color:var(--gold); margin-top:0}
+    .about-text p{color:#eaeaea}
+    .quote{margin-top:18px; color:var(--gold); font-style:italic; font-weight:600; text-align:center}
+
+    /* ---------- PRESENCE / SLIDER ---------- */
+    .cases{margin-top:48px}
+    .cases h3{color:var(--gold); margin-bottom:18px}
+
+    .slider-wrapper{position:relative; overflow:hidden; width:100%; border-radius:12px; padding:18px; background:var(--glass); border:1px solid rgba(212,175,55,0.06)}
+    .slider-track{display:flex; gap:18px; width:max-content; align-items:stretch; animation:scroll 28s linear infinite}
+    .presence-card{width:260px; flex:0 0 260px; background:var(--card-bg); border:1px solid rgba(212,175,55,0.06); border-radius:10px; padding:12px; overflow:hidden; transition:transform .28s ease, box-shadow .28s ease}
+    .presence-card img{width:100%; height:150px; object-fit:cover; border-radius:8px}
+    .presence-card h4{color:var(--gold); margin:10px 0 6px; font-size:16px}
+    .presence-card p{color:#cfcfcf; font-size:14px}
+    .presence-card:hover{transform:translateY(-6px) scale(1.03); box-shadow:0 18px 40px rgba(0,0,0,0.6)}
+
+    @keyframes scroll{ 0%{transform:translateX(0)} 100%{transform:translateX(-50%)} }
+    .slider-wrapper:hover .slider-track{animation-play-state:paused}
+
+    /* ---------- CONTACT ---------- */
+    .contact{display:flex; gap:28px; margin-top:48px}
+    .contact-form{flex:1 1 55%; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01)); padding:26px; border-radius:12px; border:1px solid rgba(255,255,255,0.02)}
+    .contact-form input,.contact-form textarea{width:100%; padding:12px; margin-bottom:12px; border-radius:8px; border:1px solid rgba(212,175,55,0.06); background:#0b0b0b; color:var(--muted)}
+    .contact-form button{padding:12px 18px; border-radius:8px; background:var(--gold); border:none; font-weight:700}
+    .map-frame{flex:1 1 45%; border-radius:12px; overflow:hidden; border:1px solid rgba(255,255,255,0.03)}
+    .map-frame iframe{width:100%; height:100%; min-height:360px; border:0}
+
+    footer{padding:18px; text-align:center; color:var(--gold); margin-top:54px}
+
+    /* ---------- RESPONSIVE ---------- */
+    /* ---------- MOBILE MENU ---------- */
+.mobile-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: #0b0b0b;
+  padding: 80px 24px 24px;
+  display: none;
+  flex-direction: column;
+  gap: 18px;
+  z-index: 2000;
+  border-bottom: 1px solid rgba(212,175,55,0.15);
+}
+
+.mobile-nav a {
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* hamburger */
+.hamburger {
+  display: none;
+  font-size: 26px;
+  cursor: pointer;
+  color: var(--gold);
+  background: none;
+  border: none;
+}
+
+/* show hamburger on mobile */
+@media (max-width: 900px) {
+  nav { display: none; }
+  .hamburger { display: block; }
+}
+
+    @media (max-width:900px){
+      .about-card{flex-direction:column}
+      .about-media, .about-text{width:100%}
+      .contact{flex-direction:column}
+      .hero h2{font-size:34px}
+      nav{display:none}
+      .hamburger{display:block}
+      .menu-toggle{display:block}
+    }
+
+    @media (max-width:520px){
+      .hero p{font-size:16px}
+      .presence-card{width:220px; flex:0 0 220px}
+      .slider-track{gap:12px}
+      header{padding:12px}
+    }
+
+    /* accessibility */
+    .sr-only{position:absolute; left:-9999px}
+
+    .whatsapp-float {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: 62px;
+  height: 62px;
+  background: #D4AF37;
+  border-radius: 50%;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1500;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.whatsapp-float img {
+  width: 34px;
+  height: 34px;
+  filter: brightness(1);
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.12);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.45);
+}
+
+/* ---------- JOURNEY CASES ---------- */
+.journey {
+  margin-top: 64px;
+  text-align: center;
+}
+
+.journey-title {
+  color: var(--gold);
+  margin-bottom: 28px;
+  font-size: 22px;
+  letter-spacing: 0.6px;
+}
+
+.journey-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.journey-card {
+  width: 100%;
+  max-width: 880px;
+  background: var(--card-bg);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(212,175,55,0.1);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.65);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.journey-card img {
+  width: 100%;
+  height: 360px;
+  object-fit: cover;
+}
+
+.journey-content {
+  padding: 26px;
+  text-align: left;
+}
+
+.journey-content h4 {
+  color: var(--gold);
+  margin: 0 0 10px;
+  font-size: 20px;
+}
+
+.journey-content p {
+  color: #e0e0e0;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* ARROWS */
+.journey-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.6);
+  border: 1px solid rgba(212,175,55,0.35);
+  color: var(--gold);
+  font-size: 34px;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  z-index: 5;
+}
+
+.journey-btn:hover {
+  background: var(--gold);
+  color: #000;
+}
+
+.journey-btn.left { left: -26px; }
+.journey-btn.right { right: -26px; }
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .journey-card img { height: 240px; }
+  .journey-btn.left { left: 6px; }
+  .journey-btn.right { right: 6px; }
+}
+
+/* Journey image click hint */
+.journey-zoom {
+  cursor: zoom-in;
+  transition: transform 0.25s ease;
+}
+
+.journey-zoom:hover {
+  transform: scale(1.02);
+}
+
+/* ---------- LIGHTBOX ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.92);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 3000;
+}
+
+.lightbox img {
+  max-width: 92%;
+  max-height: 92%;
+  border-radius: 14px;
+  box-shadow: 0 30px 90px rgba(0,0,0,0.85);
+  animation: zoomIn 0.3s ease;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 22px;
+  right: 32px;
+  font-size: 42px;
+  color: var(--gold);
+  cursor: pointer;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.85); opacity: 0 }
+  to { transform: scale(1); opacity: 1 }
+}
+
+/* ---------- SIGNATURE NAME ---------- */
+
+
+
+
+  </style>
+</head>
+<a href="https://wa.me/917588191082" 
+   class="whatsapp-float" 
+   target="_blank" 
+   aria-label="Chat on WhatsApp">
+  <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp">
+</a>
+
+
+<body>
+
+  <!-- particles container -->
+  <div id="particles-bg"></div>
+
+  <header>
+    <div class="brand">
+      <img src="./img/logo2-removebg-preview.png" alt="Adv. Siraj Mogal logo" onerror="this.style.display='none'">
+      <h1>Adv. Siraj Mogal</h1>
+    </div>
+
+    <nav aria-label="Primary Navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#cases">Cases</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <!-- simple hamburger for small screens -->
+  <button class="hamburger" onclick="toggleMobileMenu()" aria-label="Open menu">
+  ☰
+</button>
+
+  </header>
+  <div class="mobile-nav" id="mobileNav">
+  <a href="#home" onclick="toggleMobileMenu()">Home</a>
+  <a href="#about" onclick="toggleMobileMenu()">About</a>
+  <a href="#cases" onclick="toggleMobileMenu()">Cases</a>
+  <a href="#contact" onclick="toggleMobileMenu()">Contact</a>
+</div>
+
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-inner" data-aos="fade-up">
+      <h2>Justice with Integrity</h2>
+      <p>Experienced criminal advocate with 18+ years in Maharashtra Sessions Court — fearless advocacy, strategic defense, and community leadership.</p>
+      <a class="cta" href="#contact">Book Consultation</a>
+    </div>
+  </section>
+
+  <main>
+    <div class="container">
+
+      <!-- ABOUT -->
+      <section id="about" class="about-card" data-aos="fade-right">
+        <div class="about-media">
+          <img src="./img/about.jpg" alt="Adv. Siraj Mogal portrait">
+        </div>
+        <div class="about-text">
+          <h2>My Story</h2>
+          <p>
+            With 18 years of experience as a criminal lawyer, I have built a solid reputation for
+            <strong style="color:var(--gold)"> fearless advocacy</strong>,
+            <strong style="color:var(--gold)"> strategic defense</strong>, and
+            <strong style="color:var(--gold)"> proven results</strong> in the Maharashtra Sessions Court.
+          </p>
+          <p style="margin-top:12px; color:#dcdcdc">Beyond the legal arena, I drive meaningful change 
+            through initiatives in education, sports, and regional development. My leadership roles at Pride English School, Swaraj Sports Club, and the Nirmal Milk Products Khawa Cluster 
+            reflect my dedication to strengthening communities and empowering future generations.</p>
+          <p class="quote">“Justice is not just argued — it is earned.”</p>
+        </div>
+      </section>
+
+      <!-- PRESENCE / SLIDER -->
+      <section id="cases" class="cases" data-aos="fade-up">
+  <h3>Featured Presence</h3>
+
+  <div class="slider-wrapper" aria-hidden="false">
+    <div class="slider-track" id="sliderTrack">
+
+      <div class="presence-card">
+        <img src="./img/shinde.png" alt="Strategic Dialogue">
+        <h4>Strategic Dialogue with Ex-CM Shinde</h4>
+        <p>It was an honor to meet with Eknath Shinde, former Chief Minister of Maharashtra, 
+          to discuss vital legal and community initiatives.</p>
+      </div>
+
+      <div class="presence-card">
+        <img src="./img/patekar.png" alt="Nana Patekar">
+        <h4>Honoring Nana Patekar</h4>
+        <p>A wonderful interaction with Nana Patekar, discussing social initiatives and the arts.</p>
+      </div>
+
+      <div class="presence-card">
+        <img src="./img/milk.png" alt="Dhiraj Deshmukh Visit">
+        <h4>Dhiraj Deshmukh's Visit</h4>
+        <p>Discussing improvements in agricultural productivity and leadership-driven welfare.</p>
+      </div>
+
+      <div class="presence-card">
+        <img src="./img/sports.png" alt="Sports Development">
+        <h4>Sports Development</h4>
+        <p>Meeting with Shri Dhairyashil Mohite-Patil to promote sports and youth empowerment.</p>
+      </div>
+
+      <div class="presence-card">
+        <img src="./img/rahul.png" alt="Rahul Mote">
+        <h4>Honoring Rahul Mote</h4>
+        <p>Celebrating the service and leadership of Rahul Mote, former MLA, toward community upliftment.</p>
+      </div>
+
+      <!-- Duplicate for smooth looping -->
+      <div class="presence-card">
+        <img src="./img/shinde.png" alt="Strategic Dialogue">
+        <h4>Strategic Dialogue with Ex-CM Shinde</h4>
+        <p>It was an honor to meet with Eknath Shinde, former Chief Minister of Maharashtra.</p>
+      </div>
+
+      <div class="presence-card">
+        <img src="./img/patekar.png" alt="Nana Patekar">
+        <h4>Honoring Nana Patekar</h4>
+        <p>A wonderful interaction with Nana Patekar, discussing social initiatives and the arts.</p>
+      </div>
+
+      <div class="presence-card">
+        <img src="./img/milk.png" alt="Dhiraj Deshmukh Visit">
+        <h4>Dhiraj Deshmukh's Visit</h4>
+        <p>Discussing improvements in agricultural productivity and welfare.</p>
+      </div>
+
+      <div class="presence-card">
+        <img src="./img/sports.png" alt="Sports Development">
+        <h4>Sports Development</h4>
+        <p>Promoting local sports and youth development in Bhoom Tahsil.</p>
+      </div>
+
+      <div class="presence-card">
+        <img src="./img/rahul.png" alt="Rahul Mote">
+        <h4>Honoring Rahul Mote</h4>
+        <p>Recognizing his contributions toward sustainable regional development.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+
+<!-- CASES OF MY JOURNEY -->
+<section id="journey" class="journey" data-aos="fade-up">
+  <h3 class="journey-title">Cases of My Journey</h3>
+
+  <div class="journey-wrapper">
+
+    <!-- LEFT ARROW -->
+    <button class="journey-btn left" onclick="prevCase()">‹</button>
+
+    <!-- CASE CARD -->
+    <div class="journey-card">
+      <img 
+      id="caseImage" 
+      src="./img/case1.jpg" 
+      alt="Case image"
+      class="journey-zoom"
+      onclick="openLightbox(this.src)"
+    >
+
+
+      <div class="journey-content">
+        <h4 id="caseTitle">State vs XYZ (2012)</h4>
+        <p id="caseDesc">
+          A landmark criminal defense case where strategic cross-examination
+          and evidence reconstruction led to an acquittal after a 4-year trial.
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT ARROW -->
+    <button class="journey-btn right" onclick="nextCase()">›</button>
+
+  </div>
+</section>
+
+
+
+      <!-- CONTACT -->
+     <!-- CONTACT -->
+<section id="contact" class="contact" data-aos="fade-up">
+  <div class="contact-form">
+
+    <form action="https://formsubmit.co/baigf0985@gmail.com" method="POST">
+
+      <!-- Hidden Fields -->
+      <input type="hidden" name="_subject" value="New Client Inquiry from Website">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_autoresponse" value="Thank you for contacting Adv. Siraj Mogal. We will respond shortly.">
+
+      <input type="text" name="name" placeholder="Full name" required>
+      <input type="email" name="email" placeholder="Email address" required>
+      <input type="tel" name="phone" placeholder="Phone number">
+      <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+      <button type="submit">Send Message</button>
+
+    </form>
+
+  </div>
+
+  <div class="map-frame">
+    <iframe
+  title="office-location"
+  src="https://maps.google.com/maps?q=Bhoom%20Maharashtra%20India&t=&z=14&ie=UTF8&iwloc=&output=embed"
+  loading="lazy">
+</iframe>
+   </div>
+</section>
+
+
+      <footer>© 2025 Adv. Siraj Mogal. All Rights Reserved.</footer>
+
+    </div>
+  </main>
+
+  <!-- External scripts -->
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+  <script>
+    // Init AOS
+    AOS.init({ duration:700, once:true });
+
+    // Particles config - tuned for a subtle, elegant feeling
+    particlesJS('particles-bg', {
+      particles: {
+        number: { value: 250, density: { enable: true, value_area: 600 }},
+        color: { value: "#D4AF37" },
+        shape: { type: 'circle' },
+        opacity: { value: 0.9 },
+        size: { value: 2.5, random: true },
+        move: { enable: true, speed: 1.6, out_mode: 'bounce' },
+        line_linked: { enable: true, distance: 110, color: '#D4AF37', opacity: 0.12, width: 1 }
+      },
+      interactivity: { detect_on: 'canvas', events: { onhover: { enable: true, mode: 'repulse' } }},
+      retina_detect: true
+    });
+
+
+
+    // Pause slider when user focuses or hovers for better accessibility
+    const slider = document.getElementById('sliderTrack');
+    ['mouseover','focusin'].forEach(ev=> document.querySelector('.slider-wrapper').addEventListener(ev, ()=>{ slider.style.animationPlayState='paused'; }));
+    ['mouseout','focusout'].forEach(ev=> document.querySelector('.slider-wrapper').addEventListener(ev, ()=>{ slider.style.animationPlayState='running'; }));
+
+    // Make slider animation duration responsive to content width
+    function adjustSliderDuration(){
+      const track = document.getElementById('sliderTrack');
+      // calculate how much to translate (half of the track width)
+      const trackWidth = track.scrollWidth / 2; // because we duplicated items
+      // base speed px per second
+      const speed = 60; // px/sec
+      const duration = Math.max(12, trackWidth / speed);
+      track.style.animationDuration = duration + 's';
+    }
+    window.addEventListener('load', adjustSliderDuration);
+    window.addEventListener('resize', () => { setTimeout(adjustSliderDuration, 120); });
+
+     function toggleMobileMenu() {
+    const menu = document.getElementById("mobileNav");
+    menu.style.display = menu.style.display === "flex" ? "none" : "flex";
+  }
+  </script>
+
+  <!--cases js-->
+  <script>
+  const cases = [
+    {
+      image: "./img/cases/newspaper.png",
+      title: "Landmark Case Feature",
+    desc:` I was recently featured in an article discussing a landmark legal case
+that helped redefine key legal boundaries.
+
+The case involved complex questions of public policy and civil liberties.
+The outcome was successful in court and well-received by the community.`  },
+    {
+      image: "./img/cases/impcase.png",
+      title: "The case that defined my journey (2009)",
+      desc: ` This image represents more than a case file—it marks the beginning of my legal journey and the moment I earned my identity as a lawyer.
+
+In 2008, I took on a case against the municipal corporation, which had unlawfully framed regulations to seize the lands and shops of poor citizens under the pretext of legal notices. Behind these actions lay a deeper conspiracy by certain officials to push illegal tenders, threatening the livelihoods of families who had built everything they owned on that land.
+
+I refused to let injustice prevail. The fight was not only in the courtroom, but against a system that believed authority could overpower truth. After relentless legal battles, justice finally prevailed on April 28, 2009. The corrupt regulations were struck down, the responsible officers were exposed, and the rights of the people were restored.
+
+As I reflect on my 18-year journey in law, this case remains the foundation of everything I stand for today. It shaped my values, strengthened my resolve, and defined the lawyer I continue to be.`
+    },
+    {
+      image: "./img/cases/firstcase.png",
+      title: "Where it all began (2006)",
+      desc: ` As I reflect on my years of practice in criminal law, I am proud to revisit where it all started—my very first case. This matter marked my formal entry into the legal profession and laid the foundation for my lifelong commitment to justice and advocacy.
+
+The attached newspaper clipping from that time captures the complexity of the case and the impact of its outcome. It was more than an early professional achievement; it was a defining experience that shaped my approach to law and deepened my understanding of the responsibilities carried by this profession.
+
+That case taught me the value of diligence, precision, and the unwavering pursuit of truth. I remain grateful for the support I received during those formative years and for the continued trust placed in me by my clients as I handle their most challenging legal matters`
+    }
+  ];
+
+  let currentCase = 0;
+
+  const imgEl = document.getElementById("caseImage");
+  const titleEl = document.getElementById("caseTitle");
+  const descEl = document.getElementById("caseDesc");
+
+  function renderCase() {
+    imgEl.style.opacity = 0;
+    setTimeout(() => {
+      imgEl.src = cases[currentCase].image;
+      titleEl.textContent = cases[currentCase].title;
+      descEl.textContent = cases[currentCase].desc;
+      imgEl.style.opacity = 1;
+    }, 200);
+  }
+
+  function nextCase() {
+    currentCase = (currentCase + 1) % cases.length;
+    renderCase();
+  }
+
+  function prevCase() {
+    currentCase = (currentCase - 1 + cases.length) % cases.length;
+    renderCase();
+  }
+  renderCase();
+</script>
+
+<!--Light box-->
+
+<script>
+  function openLightbox(src) {
+    const lightbox = document.getElementById("lightbox");
+    const img = document.getElementById("lightboxImg");
+    img.src = src;
+    lightbox.style.display = "flex";
+  }
+
+  function closeLightbox() {
+    document.getElementById("lightbox").style.display = "none";
+  }
+</script>
+
+<!-- JOURNEY IMAGE LIGHTBOX -->
+<div id="lightbox" class="lightbox" onclick="closeLightbox()">
+  <span class="lightbox-close">&times;</span>
+  <img id="lightboxImg" src="" alt="Case preview">
+</div>
+
+
+
+
+</body>
+</html>
